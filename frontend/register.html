@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Registration</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(120deg, #11998e, #38ef7d);
+            font-family: Arial, sans-serif;
+        }
+
+        .register-box {
+            background: #ffffff;
+            padding: 30px;
+            width: 360px;
+            border-radius: 8px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 16px;
+            color: #333;
+        }
+
+        .message {
+            margin-bottom: 14px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .success { color: green; }
+        .error { color: red; }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 18px;
+            padding: 10px;
+            border: none;
+            background: #11998e;
+            color: white;
+            font-size: 16px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0f7f73;
+        }
+
+        .login {
+            margin-top: 14px;
+            font-size: 14px;
+        }
+
+        .login a {
+            color: #11998e;
+            font-weight: bold;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="register-box">
+    <h2>Create Account</h2>
+
+    <div id="message" class="message"></div>
+
+    <form method="post" action="../backend/register.php">
+        <input type="email" name="email" placeholder="Email address" required>
+        <input type="password" name="password" placeholder="Password (min 6 chars)" minlength="6" required>
+        <button type="submit">Register</button>
+    </form>
+
+    <div class="login">
+        Already have an account?
+        <a href="login.html">Login here</a>
+    </div>
+</div>
+
+<script>
+(function () {
+    const params = new URLSearchParams(window.location.search);
+    const msg = document.getElementById("message");
+
+    if (params.get("success")) {
+        msg.textContent = "Registration successful! Redirecting to login...";
+        msg.className = "message success";
+        setTimeout(() => window.location.href = "login.html", 2000);
+    }
+
+    if (params.get("error") === "exists") {
+        msg.textContent = "User already exists.";
+        msg.className = "message error";
+    }
+})();
+</script>
+
+</body>
+</html>
